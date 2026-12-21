@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PresetKit — Mobile &amp; Web UI Preset Registry for Developers</title>
+  <meta name="description" content="Stop rebuilding the same screens. Inspect, preview, and copy production-ready Mobile and Web UI presets, or upload your own designs via the Admin Studio." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Sticky Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <div class="nav-left">
+        <a href="/" class="brand" id="nav-brand" data-route="home">
+          <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2L20.66 7V17L12 22L3.34 17V7L12 2Z" stroke="currentColor" stroke-width="1.8" />
+            <path d="M12 7L16.33 9.5V14.5L12 17L7.67 14.5V9.5L12 7Z" fill="currentColor" />
+          </svg>
+          <span class="brand-wordmark">PresetKit</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <button class="nav-link active" data-route="home" data-filter-platform="all">Presets</button>
+          <button class="nav-link" data-route="home" data-filter-platform="mobile">Mobile</button>
+          <button class="nav-link" data-route="home" data-filter-platform="web">Web</button>
+          <button class="nav-link" data-scroll-to="editor-section">Editor CLI</button>
+          <button class="nav-link" data-route="admin" id="nav-admin-link">Admin Studio</button>
+        </nav>
+      </div>
+
+      <div class="nav-right">
+        <button class="search-trigger" id="open-search-btn" type="button" aria-label="Search presets">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <span>Search presets…</span>
+          <kbd>⌘K</kbd>
+        </button>
+
+        <button class="icon-btn" id="theme-toggle-btn" type="button" title="Toggle Light/Dark theme" aria-label="Toggle theme">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+
+        <button class="btn-pill btn-pill-primary" id="nav-upload-btn" data-route="admin" type="button">
+          <span>+ Upload Design</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HOME VIEW -->
+  <main id="home-view" class="view-active">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <h1 class="hero-title">
+          <span class="hero-line-1">
+            Stop
+            <span class="sticker sticker-sky" id="sticker-left" title="Mobile &amp; Web UI">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="6" y="2" width="12" height="20" rx="3" />
+                <path d="M10 18h4" />
+              </svg>
+            </span>
+            rebuilding
+          </span>
+          <span class="hero-line-2">
+            the same
+            <span class="sticker sticker-amber" id="sticker-right" title="Ready-to-ship presets">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="14" rx="2" />
+                <path d="M8 21h8M12 18v3" />
+              </svg>
+            </span>
+            screens.
+          </span>
+        </h1>
+
+        <p class="hero-lede">
+          <strong>PresetKit</strong> is your Mobile &amp; Web UI preset registry. Preview interactive iOS, Android, and Web screens, copy readable code, or upload your own designs in the Admin Studio.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn-pill btn-pill-white" id="hero-browse-btn" type="button">
+            <span>Browse presets</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </button>
+          <button class="btn-pill btn-pill-outline" data-route="admin" id="hero-admin-btn" type="button">
+            <span>Admin Studio</span>
+          </button>
+          <button class="btn-pill btn-pill-outline cli-copy-btn" data-cli="npx presetkit@latest init" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="4 17 10 11 4 5" />
+              <line x1="12" x2="20" y1="19" y2="19" />
+            </svg>
+            <span>npx presetkit@latest init</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 5 Fanned Interactive Device Frames -->
+      <div class="hero-fan-wrap">
+        <div class="hero-fan" id="hero-fan">
+          <!-- Populated dynamically by app.js from featured presets -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats & Showcase Section -->
+    <section class="showcase-section" id="showcase-section">
+      <div class="container">
+        <div class="section-header-split">
+          <h2 class="section-title">
+            Everything a modern app needs, <span class="muted">for Mobile &amp; Web.</span>
+          </h2>
+          <div class="stats-bar" id="stats-bar">
+            <div class="stat-item">
+              <strong id="stat-mobile">0</strong>
+              <span>Mobile presets</span>
+            </div>
+            <div class="stat-item">
+              <strong id="stat-web">0</strong>
+              <span>Web presets</span>
+            </div>
+            <div class="stat-item">
+              <strong id="stat-components">0</strong>
+              <span>Components &amp; charts</span>
+            </div>
+            <div class="stat-item">
+              <strong id="stat-total">0</strong>
+              <span>Total in registry</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="filter-toolbar" id="filter-toolbar">
+          <div class="filter-group" role="tablist" aria-label="Platform filter">
+            <button class="filter-pill active" data-platform="all">All Platforms</button>
+            <button class="filter-pill" data-platform="mobile">Mobile (iOS / Expo)</button>
+            <button class="filter-pill" data-platform="web">Web (React / HTML)</button>
+          </div>
+
+          <div class="filter-group" role="tablist" aria-label="Category filter">
+            <button class="filter-pill active" data-category="all">All</button>
+            <button class="filter-pill" data-category="screens">Screens</button>
+            <button class="filter-pill" data-category="components">Components</button>
+            <button class="filter-pill" data-category="charts">Charts</button>
+            <button class="filter-pill" data-category="layouts">Layouts</button>
+          </div>
+
+          <div class="filter-search">
+            <input type="search" id="inline-search-input" placeholder="Filter by name or tag…" aria-label="Filter presets" />
+          </div>
+        </div>
+
+        <!-- Bento Showcase Grid -->
+        <div class="preset-grid" id="preset-grid">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Editor / CLI Integration Section -->
+    <section class="editor-section" id="editor-section">
+      <div class="container">
+        <div class="editor-grid">
+          <div class="editor-copy">
+            <h2 class="section-title">
+              Use PresetKit <span class="muted">in your editor.</span>
+            </h2>
+            <p class="section-desc">
+              Pull any Mobile or Web preset directly into your codebase, or connect your AI coding assistant to browse your uploaded designs.
+            </p>
+            <div class="editor-pills" id="editor-pills">
+              <button class="editor-pill active" data-editor="Claude Code">Claude Code</button>
+              <button class="editor-pill" data-editor="Cursor">Cursor</button>
+              <button class="editor-pill" data-editor="VS Code">VS Code</button>
+              <button class="editor-pill" data-editor="Antigravity">Antigravity</button>
+              <button class="editor-pill" data-editor="Windsurf">Windsurf</button>
+            </div>
+          </div>
+
+          <div class="editor-terminal-card">
+            <div class="terminal-tabs" id="terminal-example-tabs">
+              <button class="t-tab active" data-slug="atlas-sign-in" data-prompt="Add the Atlas biometric sign-in screen to my app">Sign In</button>
+              <button class="t-tab" data-slug="forma-wallet" data-prompt="Scaffold the Forma Platinum wallet screen with activity feed">Wallet</button>
+              <button class="t-tab" data-slug="web-saas-analytics" data-prompt="Add the dark SaaS telemetry console to my web dashboard">Web Analytics</button>
+              <button class="t-tab" data-slug="web-command-palette" data-prompt="Wire up a ⌘K command palette for my preset registry">⌘K Palette</button>
+            </div>
+            <div class="terminal-body">
+              <div class="terminal-prompt-line">
+                <span class="prompt-badge" id="active-editor-label">Claude Code</span>
+                <span class="prompt-text" id="terminal-prompt-text">Add the Atlas biometric sign-in screen to my app</span>
+              </div>
+              <div class="terminal-result-line">
+                <span class="status-dot"></span>
+                <span>1 preset matched in registry</span>
+              </div>
+              <div class="terminal-code-box">
+                <code id="terminal-cli-output">npx presetkit@latest add atlas-sign-in</code>
+                <button class="copy-mini-btn" id="copy-terminal-cli" type="button">Copy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+      <div class="container">
+        <h2 class="section-title">Frequently asked <span class="muted">questions</span></h2>
+        <div class="faq-grid" id="faq-grid">
+          <details class="faq-item" open>
+            <summary>How does PresetKit work for Mobile &amp; Web?</summary>
+            <p>Each preset stores previewable UI (screenshot mockup or live HTML/CSS) alongside clean React Native, React, and HTML/CSS source code. Developers can inspect the device frame, copy the code, or run the CLI command.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do I upload my own UI designs?</summary>
+            <p>Click <strong>Admin Studio</strong> in the top bar. Drag and drop any PNG, JPG, WebP, or SVG UI design, choose Mobile or Web framing, optionally paste code, and publish. It immediately appears in the live showcase and persists on disk.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I feature my uploaded designs in the Hero fan?</summary>
+            <p>Yes! Toggle <strong>Feature in Hero</strong> when creating or editing any preset in the Admin Studio to showcase it in the 5-frame hero fan.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Where are uploaded designs stored?</summary>
+            <p>All uploaded images are saved locally under <code>uploads/</code> and metadata is persisted in <code>data/presets.json</code> on your localhost server.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ADMIN STUDIO VIEW -->
+  <main id="admin-view" class="view-hidden">
+    <div class="container admin-container">
+      <div class="admin-header">
+        <div>
+          <span class="eyebrow">Admin Studio</span>
+          <h1 class="admin-title">Upload &amp; Manage UI Presets</h1>
+          <p class="admin-subtitle">Upload mobile or web UI design mockups, attach code snippets, and publish directly to your local registry.</p>
+        </div>
+        <button class="btn-pill btn-pill-outline" data-route="home" type="button">
+          ← Back to Showcase
+        </button>
+      </div>
+
+      <div class="admin-layout">
+        <!-- Upload / Editor Form -->
+        <section class="admin-card">
+          <div class="admin-card-head">
+            <h2 id="form-mode-title">Upload New UI Design</h2>
+            <button class="text-btn" id="reset-form-btn" type="button" hidden>Cancel Edit</button>
+          </div>
+
+          <form id="preset-form" class="admin-form">
+            <input type="hidden" id="edit-preset-id" value="" />
+            <input type="hidden" id="uploaded-image-url" value="" />
+
+            <!-- Dropzone -->
+            <div class="dropzone" id="design-dropzone" tabindex="0" role="button" aria-label="Upload UI design image">
+              <input type="file" id="design-file-input" accept=".png,.jpg,.jpeg,.webp,.svg,.gif" hidden />
+              <div class="dropzone-empty" id="dropzone-empty">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" />
+                  <line x1="12" x2="12" y1="3" y2="15" />
+                </svg>
+                <p><strong>Click to upload</strong> or drag &amp; drop your UI design</p>
+                <span>PNG, JPG, WebP, SVG up to 10MB</span>
+              </div>
+              <div class="dropzone-preview" id="dropzone-preview" hidden>
+                <img id="dropzone-preview-img" src="" alt="Uploaded UI design preview" />
+                <button type="button" class="remove-img-btn" id="remove-image-btn">Remove image</button>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <label class="field">
+                <span>Preset Title *</span>
+                <input type="text" id="field-title" placeholder="e.g. Crypto Swap Sheet" required />
+              </label>
+              <label class="field">
+                <span>Slug (CLI identifier)</span>
+                <input type="text" id="field-slug" placeholder="auto-generated-slug" />
+              </label>
+            </div>
+
+            <div class="form-row-3">
+              <label class="field">
+                <span>Platform</span>
+                <select id="field-platform">
+                  <option value="mobile">Mobile (iPhone Frame)</option>
+                  <option value="web">Web (Browser Frame)</option>
+                  <option value="both">Both (Mobile &amp; Web)</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Category</span>
+                <select id="field-category">
+                  <option value="screens">Screens</option>
+                  <option value="components">Components</option>
+                  <option value="charts">Charts</option>
+                  <option value="layouts">Layouts</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Tier</span>
+                <select id="field-tier">
+                  <option value="free">Free</option>
+                  <option value="pro">Pro</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Description</span>
+              <textarea id="field-description" rows="2" placeholder="Describe the interaction, layout, or developer use-case…"></textarea>
+            </label>
+
+            <div class="form-row-2">
+              <label class="field">
+                <span>Tags (comma separated)</span>
+                <input type="text" id="field-tags" placeholder="fintech, modal, dark-mode" />
+              </label>
+              <label class="field">
+                <span>CLI Install Command</span>
+                <input type="text" id="field-cli" placeholder="npx presetkit@latest add ..." />
+              </label>
+            </div>
+
+            <label class="checkbox-field">
+              <input type="checkbox" id="field-featured" />
+              <span>Feature in Hero 5-Frame Fan</span>
+            </label>
+
+            <details class="code-accordion">
+              <summary>Optional: Attach Preset Code (HTML / React / React Native)</summary>
+              <div class="code-inputs">
+                <label class="field">
+                  <span>HTML / CSS Snippet (renders live if no image uploaded)</span>
+                  <textarea id="field-html-code" rows="3" class="mono-input" placeholder="<div style='padding:20px'>...</div>"></textarea>
+                </label>
+                <label class="field">
+                  <span>React Native Code</span>
+                  <textarea id="field-rn-code" rows="3" class="mono-input" placeholder="export function MyComponent() { ... }"></textarea>
+                </label>
+                <label class="field">
+                  <span>React (Web) Code</span>
+                  <textarea id="field-react-code" rows="3" class="mono-input" placeholder="export function MyWebWidget() { ... }"></textarea>
+                </label>
+              </div>
+            </details>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-pill btn-pill-white" id="submit-preset-btn">
+                Publish Preset to Registry
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Registry List -->
+        <section class="admin-card">
+          <div class="admin-card-head">
+            <h2>Registry Inventory (<span id="admin-count">0</span>)</h2>
+            <input type="search" id="admin-search" class="mini-search" placeholder="Search inventory…" />
+          </div>
+          <div class="admin-list" id="admin-preset-list">
+            <!-- Populated dynamically -->
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-wordmark footer-logo">PresetKit</span>
+        <p>Mobile &amp; Web UI Preset Registry. Built for developers who ship fast.</p>
+      </div>
+      <div class="footer-links">
+        <button class="text-btn" data-route="home">Showcase</button>
+        <button class="text-btn" data-route="admin">Admin Studio</button>
+        <button class="text-btn" id="footer-search-btn">Search (⌘K)</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Preset Inspector Modal -->
+  <div class="modal-backdrop" id="inspector-modal" hidden>
+    <div class="inspector-dialog" role="dialog" aria-modal="true" aria-labelledby="inspector-title">
+      <div class="inspector-header">
+        <div class="inspector-title-group">
+          <h3 id="inspector-title">Preset Title</h3>
+          <span class="badge" id="inspector-platform-badge">Mobile</span>
+          <span class="badge badge-pro" id="inspector-tier-badge">Pro</span>
+        </div>
+        <div class="inspector-controls">
+          <div class="frame-switcher" id="inspector-frame-switcher">
+            <button type="button" class="frame-btn active" data-frame="mobile">Mobile Frame</button>
+            <button type="button" class="frame-btn" data-frame="web">Web Frame</button>
+          </div>
+          <button type="button" class="icon-btn" id="close-inspector-btn" aria-label="Close inspector">✕</button>
+        </div>
+      </div>
+
+      <div class="inspector-body">
+        <div class="inspector-preview-pane" id="inspector-preview-pane">
+          <!-- Device Frame rendered here -->
+        </div>
+
+        <div class="inspector-code-pane">
+          <p class="inspector-desc" id="inspector-desc"></p>
+          <div class="inspector-tags" id="inspector-tags"></div>
+
+          <div class="cli-box">
+            <code id="inspector-cli">npx presetkit@latest add preset</code>
+            <button type="button" class="copy-mini-btn" id="inspector-copy-cli">Copy CLI</button>
+          </div>
+
+          <div class="code-viewer">
+            <div class="code-viewer-tabs" id="inspector-code-tabs">
+              <button type="button" class="code-tab active" data-lang="reactNative">React Native</button>
+              <button type="button" class="code-tab" data-lang="react">React Web</button>
+              <button type="button" class="code-tab" data-lang="html">HTML / CSS</button>
+              <button type="button" class="copy-mini-btn ml-auto" id="inspector-copy-code">Copy Code</button>
+            </div>
+            <pre><code id="inspector-code-content"></code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Command Palette (⌘K) -->
+  <div class="modal-backdrop" id="search-modal" hidden>
+    <div class="cmd-dialog" role="dialog" aria-modal="true" aria-label="Search presets">
+      <div class="cmd-input-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <input type="text" id="cmd-search-input" placeholder="Search mobile &amp; web presets, tags, or commands…" />
+        <kbd>ESC</kbd>
+      </div>
+      <div class="cmd-results" id="cmd-results"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

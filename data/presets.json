@@ -1,0 +1,191 @@
+[
+  {
+    "id": "signin-atlas",
+    "slug": "atlas-sign-in",
+    "title": "Atlas Sign In",
+    "platform": "mobile",
+    "category": "screens",
+    "tier": "free",
+    "featured": true,
+    "heroOrder": 1,
+    "description": "Biometric-ready mobile authentication screen with Apple, Google, Phone, and Email passkey entry.",
+    "cliCommand": "npx presetkit@latest add atlas-sign-in",
+    "tags": ["auth", "onboarding", "ios", "oauth"],
+    "imageUrl": "",
+    "previewType": "builtin",
+    "builtinKey": "signin-atlas",
+    "code": {
+      "reactNative": "import { View, Text, Pressable, StyleSheet } from 'react-native';\nimport { KitProvider, AuthButton } from '@/components/ui';\n\nexport function AtlasSignInScreen() {\n  return (\n    <View style={styles.container}>\n      <View style={styles.logoBadge}><Text style={styles.logoText}>A</Text></View>\n      <Text style={styles.title}>Welcome to Atlas</Text>\n      <Text style={styles.subtitle}>Sign in to sync your workspaces</Text>\n      <AuthButton provider=\"apple\" onPress={() => {}} />\n      <AuthButton provider=\"google\" onPress={() => {}} />\n      <AuthButton provider=\"email\" variant=\"ghost\" onPress={() => {}} />\n    </View>\n  );\n}",
+      "html": "<div class=\"pk-auth\">\n  <div class=\"pk-auth-badge\">A</div>\n  <h4>Welcome to Atlas</h4>\n  <p>Sign in to sync your workspaces</p>\n  <button class=\"pk-btn-solid\">Continue with Apple</button>\n  <button class=\"pk-btn-outline\">Continue with Google</button>\n  <button class=\"pk-btn-ghost\">Use email & passkey</button>\n</div>"
+    },
+    "createdAt": "2026-12-20T10:00:00.000Z"
+  },
+  {
+    "id": "revenue-overview",
+    "slug": "revenue-overview",
+    "title": "Revenue Overview",
+    "platform": "mobile",
+    "category": "screens",
+    "tier": "pro",
+    "featured": true,
+    "heroOrder": 2,
+    "description": "Executive mobile metrics screen with timeframe tabs, animated sparkline, and 2x2 KPI grid.",
+    "cliCommand": "npx presetkit@latest add revenue-overview",
+    "tags": ["dashboard", "charts", "fintech", "kpi"],
+    "imageUrl": "",
+    "previewType": "builtin",
+    "builtinKey": "revenue-overview",
+    "code": {
+      "reactNative": "import { View, Text } from 'react-native';\nimport { SparklineChart, KpiGrid, SegmentedTabs } from '@/components/ui';\n\nexport function RevenueOverview() {\n  return (\n    <View style={{ padding: 16, gap: 14 }}>\n      <Text style={{ fontSize: 13, color: '#a1a1aa' }}>Good evening, Aarav</Text>\n      <SegmentedTabs options={['Day', 'Week', 'Month']} defaultValue=\"Month\" />\n      <SparklineChart value=\"$57,880\" delta=\"+12.4%\" />\n      <KpiGrid items={[\n        { label: 'Orders', value: '1,482' },\n        { label: 'Avg. Order', value: '$142' },\n        { label: 'Conversion', value: '4.8%' },\n        { label: 'Refunds', value: '0.4%' }\n      ]} />\n    </View>\n  );\n}",
+      "html": "<div class=\"pk-rev\">\n  <div class=\"pk-rev-greet\">Good evening, Aarav</div>\n  <div class=\"pk-tabs\"><span>Day</span><span>Week</span><span class=\"active\">Month</span></div>\n  <div class=\"pk-rev-total\">$57,880 <span class=\"up\">+12.4%</span></div>\n  <div class=\"pk-kpi-grid\">\n    <div><small>Orders</small><strong>1,482</strong></div>\n    <div><small>Conversion</small><strong>4.8%</strong></div>\n  </div>\n</div>"
+    },
+    "createdAt": "2026-12-20T10:05:00.000Z"
+  },
+  {
+    "id": "payment-wallet",
+    "slug": "forma-wallet",
+    "title": "Forma Platinum Wallet",
+    "platform": "mobile",
+    "category": "screens",
+    "tier": "pro",
+    "featured": true,
+    "heroOrder": 3,
+    "description": "Focal fintech wallet screen with Dynamic Island balance header, metallic gradient card, quick actions, and activity feed.",
+    "cliCommand": "npx presetkit@latest add forma-wallet",
+    "tags": ["wallet", "card", "payments", "fintech"],
+    "imageUrl": "",
+    "previewType": "builtin",
+    "builtinKey": "payment-wallet",
+    "code": {
+      "reactNative": "import { View } from 'react-native';\nimport { BalanceHeader, PaymentCard, QuickActions, ActivityList } from '@/components/ui';\n\nexport function FormaWalletScreen() {\n  return (\n    <View style={{ flex: 1, padding: 16 }}>\n      <BalanceHeader label=\"Available balance\" amount=\"$12,458.20\" />\n      <PaymentCard brand=\"Forma\" tier=\"PLATINUM\" last4=\"4829\" />\n      <QuickActions actions={['Send', 'Request', 'Top up', 'More']} />\n      <ActivityList limit={3} />\n    </View>\n  );\n}",
+      "html": "<div class=\"pk-wallet\">\n  <small>Available balance</small>\n  <h3>$12,458.20</h3>\n  <div class=\"pk-card-blue\"><span>Forma</span><em>PLATINUM</em><strong>•••• 4829</strong></div>\n</div>"
+    },
+    "createdAt": "2026-12-20T10:10:00.000Z"
+  },
+  {
+    "id": "secure-checkout",
+    "slug": "secure-checkout",
+    "title": "Secure Bag & Checkout",
+    "platform": "mobile",
+    "category": "screens",
+    "tier": "free",
+    "featured": true,
+    "heroOrder": 4,
+    "description": "High-converting e-commerce checkout sheet with quantity steppers, delivery method selector, and slide-to-pay CTA.",
+    "cliCommand": "npx presetkit@latest add secure-checkout",
+    "tags": ["ecommerce", "checkout", "cart", "payments"],
+    "imageUrl": "",
+    "previewType": "builtin",
+    "builtinKey": "secure-checkout",
+    "code": {
+      "reactNative": "import { View } from 'react-native';\nimport { SecureBadge, BagItemRow, DeliveryRadio, SlideToPay } from '@/components/ui';\n\nexport function SecureCheckoutScreen() {\n  return (\n    <View style={{ padding: 16, gap: 12 }}>\n      <SecureBadge />\n      <BagItemRow title=\"Studio Headphones\" qty={1} price=\"$249.00\" />\n      <DeliveryRadio options={['Express (Free)', 'Same-day (+$12)']} />\n      <SlideToPay amount=\"$249.00\" onConfirm={() => {}} />\n    </View>\n  );\n}",
+      "html": "<div class=\"pk-checkout\"><span class=\"secure\">Secure</span><h4>Your bag (3 items)</h4></div>"
+    },
+    "createdAt": "2026-12-20T10:15:00.000Z"
+  },
+  {
+    "id": "inbox-threads",
+    "slug": "inbox-threads",
+    "title": "Team Inbox",
+    "platform": "mobile",
+    "category": "screens",
+    "tier": "free",
+    "featured": true,
+    "heroOrder": 5,
+    "description": "Clean messaging inbox with unread counters, filter pills (All, Unread, Mentions), and swipeable thread rows.",
+    "cliCommand": "npx presetkit@latest add inbox-threads",
+    "tags": ["chat", "inbox", "messaging", "social"],
+    "imageUrl": "",
+    "previewType": "builtin",
+    "builtinKey": "inbox-threads",
+    "code": {
+      "reactNative": "import { View } from 'react-native';\nimport { InboxHeader, FilterPills, ThreadRow } from '@/components/ui';\n\nexport function TeamInboxScreen() {\n  return (\n    <View style={{ flex: 1 }}>\n      <InboxHeader unreadCount={2} />\n      <FilterPills items={['All', 'Unread', 'Mentions']} />\n      <ThreadRow sender=\"Maya Lin\" preview=\"Shipped the new sheet tokens\" time=\"2m\" unread />\n    </View>\n  );\n}",
+      "html": "<div class=\"pk-inbox\"><strong>Inbox</strong> <span class=\"badge\">2 new</span></div>"
+    },
+    "createdAt": "2026-12-20T10:20:00.000Z"
+  },
+  {
+    "id": "web-saas-analytics",
+    "slug": "web-saas-analytics",
+    "title": "SaaS Telemetry Console",
+    "platform": "web",
+    "category": "layouts",
+    "tier": "pro",
+    "featured": false,
+    "heroOrder": 0,
+    "description": "Dark-mode web analytics shell with live latency sparklines, stacked iOS/Android traffic bars, and deployment status.",
+    "cliCommand": "npx presetkit@latest add web-saas-analytics",
+    "tags": ["web", "saas", "analytics", "dashboard"],
+    "imageUrl": "",
+    "previewType": "builtin",
+    "builtinKey": "web-saas-analytics",
+    "code": {
+      "react": "export function SaasTelemetryConsole() {\n  return (\n    <section className=\"rounded-2xl border border-zinc-800 bg-zinc-950 p-6\">\n      <header className=\"flex items-center justify-between\">\n        <h3 className=\"text-zinc-50 font-medium\">Platform Traffic</h3>\n        <span className=\"text-emerald-400 text-xs\">99.98% uptime</span>\n      </header>\n      <div className=\"mt-4 grid grid-cols-3 gap-4\">\n        <MetricTile label=\"Requests / min\" value=\"48.2k\" />\n        <MetricTile label=\"P95 Latency\" value=\"34 ms\" />\n        <MetricTile label=\"Active SDKs\" value=\"2,140\" />\n      </div>\n    </section>\n  );\n}",
+      "html": "<div class=\"pk-web-console\">SaaS Telemetry Console</div>"
+    },
+    "createdAt": "2026-12-20T10:25:00.000Z"
+  },
+  {
+    "id": "web-command-palette",
+    "slug": "web-command-palette",
+    "title": "⌘K Command Palette",
+    "platform": "web",
+    "category": "components",
+    "tier": "free",
+    "featured": false,
+    "heroOrder": 0,
+    "description": "Keyboard-first web command launcher with fuzzy search, grouped actions, shortcut badges, and instant navigation.",
+    "cliCommand": "npx presetkit@latest add web-command-palette",
+    "tags": ["web", "command-k", "search", "keyboard"],
+    "imageUrl": "",
+    "previewType": "builtin",
+    "builtinKey": "web-command-palette",
+    "code": {
+      "react": "export function CommandPalette({ open, onClose }) {\n  return (\n    <div className=\"cmd-backdrop\">\n      <div className=\"cmd-dialog\">\n        <input placeholder=\"Type a command or search presets…\" autoFocus />\n        <div className=\"cmd-group\">Quick Actions</div>\n      </div>\n    </div>\n  );\n}",
+      "html": "<div class=\"pk-cmd\">Search presets… ⌘K</div>"
+    },
+    "createdAt": "2026-12-20T10:30:00.000Z"
+  },
+  {
+    "id": "focus-timer-ring",
+    "slug": "focus-timer-ring",
+    "title": "Radial Focus Timer",
+    "platform": "mobile",
+    "category": "components",
+    "tier": "free",
+    "featured": false,
+    "heroOrder": 0,
+    "description": "Tactile countdown ring with 15/25/45 minute presets, haptic tick feedback, and smooth SVG stroke progress.",
+    "cliCommand": "npx presetkit@latest add focus-timer-ring",
+    "tags": ["timer", "animation", "haptics", "widget"],
+    "imageUrl": "",
+    "previewType": "builtin",
+    "builtinKey": "focus-timer-ring",
+    "code": {
+      "reactNative": "import { FocusRing } from '@/components/ui';\n\nexport function FocusWidget() {\n  return <FocusRing minutes={25} accent=\"#f59e0b\" hapticTicks />;\n}",
+      "html": "<div class=\"pk-focus\">25:00</div>"
+    },
+    "createdAt": "2026-12-20T10:35:00.000Z"
+  },
+  {
+    "id": "traffic-stacked-chart",
+    "slug": "traffic-stacked-chart",
+    "title": "iOS vs Android Traffic Chart",
+    "platform": "both",
+    "category": "charts",
+    "tier": "free",
+    "featured": false,
+    "heroOrder": 0,
+    "description": "Interactive stacked pill-bar chart with legend toggling, hover tooltips, and persistent month selection.",
+    "cliCommand": "npx presetkit@latest add traffic-stacked-chart",
+    "tags": ["charts", "analytics", "ios", "android", "web"],
+    "imageUrl": "",
+    "previewType": "builtin",
+    "builtinKey": "traffic-stacked-chart",
+    "code": {
+      "reactNative": "import { StackedPillChart } from '@/components/charts';\n\nexport function TrafficCard() {\n  return <StackedPillChart series={['iOS', 'Android']} />;\n}",
+      "html": "<div class=\"pk-traffic\">213 sessions · iOS 146 / Android 67</div>"
+    },
+    "createdAt": "2026-12-20T10:40:00.000Z"
+  }
+]
